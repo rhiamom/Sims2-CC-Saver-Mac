@@ -1,0 +1,84 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:CCSaver.App"
+        x:Class="CCSaver.App.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="Sims 2 CC Saver"
+        Width="640" Height="520" MinWidth="480" MinHeight="380"
+        WindowStartupLocation="CenterScreen">
+
+  <DockPanel Margin="20">
+    <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,16">
+      <TextBlock Text="Sims 2 CC Saver" FontSize="22" FontWeight="SemiBold" />
+      <TextBlock Text="Protects your Downloads while you play: if the game removes CC (for example when packaging a lot), you can put it back."
+                 TextWrapping="Wrap" Opacity="0.75" />
+    </StackPanel>
+
+    <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+      <Button DockPanel.Dock="Right" Content="Show Log" Command="{Binding OpenLogCommand}" />
+      <TextBlock Text="{Binding DownloadsText}" FontSize="11" Opacity="0.6"
+                 TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+    </DockPanel>
+
+    <Panel>
+      <!-- idle / status -->
+      <StackPanel Spacing="16" IsVisible="{Binding ShowPlay}" VerticalAlignment="Center">
+        <TextBlock Text="{Binding StatusText}" TextWrapping="Wrap" FontSize="15" HorizontalAlignment="Center" TextAlignment="Center" />
+        <Button Content="Play The Sims 2" Command="{Binding PlayCommand}" IsEnabled="{Binding CanPlay}"
+                HorizontalAlignment="Center" Padding="28,10" FontSize="16" Classes="accent" />
+      </StackPanel>
+
+      <!-- question / message -->
+      <DockPanel IsVisible="{Binding PromptVisible}">
+        <TextBlock DockPanel.Dock="Top" Text="{Binding PromptTitle}" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,10" TextWrapping="Wrap" />
+        <ItemsControl DockPanel.Dock="Bottom" ItemsSource="{Binding PromptButtons}" Margin="0,12,0,0" HorizontalAlignment="Right">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="8" /></ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:PromptButton">
+              <Button Content="{Binding Label}" Command="{Binding Command}" />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <ScrollViewer>
+          <SelectableTextBlock Text="{Binding PromptMessage}" TextWrapping="Wrap" />
+        </ScrollViewer>
+      </DockPanel>
+
+      <!-- checklist of missing files -->
+      <DockPanel IsVisible="{Binding ListVisible}">
+        <TextBlock DockPanel.Dock="Top" Text="{Binding ListHeader}" TextWrapping="Wrap" Margin="0,0,0,10" />
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+          <Button DockPanel.Dock="Right" Content="Put Them Back" Command="{Binding PutBackCommand}" Classes="accent" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="Tick All" Command="{Binding SelectAllCommand}" />
+            <Button Content="Untick All" Command="{Binding SelectNoneCommand}" />
+          </StackPanel>
+        </DockPanel>
+        <Expander DockPanel.Dock="Bottom" Header="Files that changed (no action needed)" IsVisible="{Binding HasChanged}"
+                  Margin="0,8,0,0" HorizontalAlignment="Stretch">
+          <ScrollViewer MaxHeight="90">
+            <SelectableTextBlock Text="{Binding ChangedText}" TextWrapping="Wrap" FontSize="12" />
+          </ScrollViewer>
+        </Expander>
+        <Border BorderThickness="1" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}" CornerRadius="4">
+          <ScrollViewer>
+            <ItemsControl ItemsSource="{Binding MissingItems}" Margin="8,4">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:MissingItem">
+                  <CheckBox IsChecked="{Binding IsChecked}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                      <TextBlock Text="{Binding RelPath}" TextWrapping="Wrap" />
+                      <TextBlock Text="{Binding SizeText}" Opacity="0.6" />
+                    </StackPanel>
+                  </CheckBox>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </Border>
+      </DockPanel>
+    </Panel>
+  </DockPanel>
+</Window>
