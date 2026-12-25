@@ -110,7 +110,8 @@ and `CCSAVER_DATA`.
 
 ## Credits and licence
 
-- Sims 2 CC Saver © 2026 GramzeSweatshop (Rhiamom).
+- Sims 2 CC Saver and icon © 2026 GramzeSweatshop (Rhiamom). The icon is drawn
+  by `packaging/icon/make-icon.swift`.
 - Built with [Avalonia](https://avaloniaui.net) and the .NET Community Toolkit
   (both MIT licence).
 
